@@ -368,27 +368,32 @@ const HS_FACTOR = .87;     /* 高卒の給与 ÷ 全学歴平均（令和6年 �
    shop=店舗要否・tsubo=坪数・food=飲食物件・invest=初期投資(万円)・exit5=5年廃業率・cpa=広告で客を1件増やす単価(円)・el=価格弾力性(nullは値上げ不可)・est=推定値フラグ・perHead=件数が人数に比例 */
 const BIZ = [
   {id:'izakaya',mk:{r:1.0,use:0.7,comp:8.0},priceQ:'客1人の単価（夜）',countQ:'月に来る客の人数（25席×0.7回転×26日）',name:'居酒屋',price:3500,unit:'客単価',count:600,cl:'人/月',margin:.67,staff:2,wage:14,shop:1,tsubo:18,food:1,invest:900,exit5:.147,cpa:400,el:.8},
+  {id:'bar',mk:{r:1.0,use:0.25,comp:6.0},priceQ:'客1人の単価',countQ:'月に来る客の人数（12席×1.5回転×24日）',name:'バー・スナック',price:4500,unit:'客単価',count:430,cl:'人/月',margin:.75,staff:1,wage:12,shop:1,tsubo:10,food:1,invest:600,exit5:.16,cpa:400,el:.8},
   {id:'cafe',mk:{r:1.0,use:0.8,comp:6.0},priceQ:'客1人の単価',countQ:'月に来る客の人数（個人店の平均 35人/日）',name:'カフェ',price:1020,unit:'客単価',count:900,cl:'人/月',margin:.70,staff:1,wage:10,shop:1,tsubo:12,food:1,invest:600,exit5:.147,cpa:150,el:.9},
-  {id:'ramen',mk:{r:1.2,use:0.6,comp:2.0},priceQ:'ラーメン1杯の価格',countQ:'月に出る杯数（75杯/日×26日）',name:'ラーメン店',price:1000,unit:'1杯',count:1950,cl:'杯/月',margin:.67,staff:2,wage:15,shop:1,tsubo:12,food:1,invest:900,exit5:.147,cpa:300,el:.8,est:'月の杯数'},
-  {id:'hair',mk:{r:1.2,use:0.2,comp:12.9},priceQ:'客1人の単価（カット・カラー込み）',countQ:'月に来る客の人数（1〜2人の店）',name:'美容室',price:5681,unit:'客単価',count:180,cl:'人/月',margin:.77,staff:1,wage:22,shop:1,tsubo:10,invest:891,exit5:.058,cpa:3000,el:1.0},
+  {id:'ramen',mk:{r:1.2,use:0.6,comp:2.0},priceQ:'1食の単価',countQ:'月に出る食数（75食/日×26日）',name:'飲食店（ラーメン・定食など）',price:1000,unit:'1食',count:1950,cl:'食/月',margin:.67,staff:2,wage:15,shop:1,tsubo:12,food:1,invest:900,exit5:.147,cpa:300,el:.8,est:'月の食数'},
+  {id:'hair',mk:{r:1.2,use:0.2,comp:12.9},priceQ:'客1人の単価（カット・カラー込み）',countQ:'月に来る客の人数（1〜2人の店）',name:'美容室',price:5681,unit:'客単価',count:220,cl:'人/月',margin:.77,staff:1,wage:22,shop:1,tsubo:10,invest:891,exit5:.058,cpa:3000,el:1.0},
   {id:'esthe',mk:{r:2.0,use:0.03,comp:2.0},priceQ:'客1人の単価',countQ:'月に来る客の人数',name:'エステサロン',price:10000,unit:'客単価',count:120,cl:'人/月',margin:.75,staff:1,wage:22,shop:1,tsubo:10,invest:600,exit5:.058,cpa:4000,el:1.2,est:'客単価・客数'},
   {id:'seitai',mk:{r:1.5,use:0.06,comp:6.3},priceQ:'1回の施術料',countQ:'月の施術人数',name:'整体院・治療院',price:5500,unit:'施術単価',count:130,cl:'人/月',margin:.90,staff:0,wage:22,shop:1,tsubo:8,invest:500,exit5:.058,cpa:3000,el:1.1,est:'施術単価・客数'},
   {id:'apparel',mk:{r:2.0,use:0.3,comp:8.0},priceQ:'客1人の購入額',countQ:'月の購入客数',name:'アパレル小売',price:8000,unit:'客単価',count:300,cl:'人/月',margin:.45,staff:1,wage:18,shop:1,tsubo:15,invest:800,exit5:.132,cpa:1500,el:.8,est:'客単価・客数・粗利率'},
   {id:'ec',priceQ:'1注文の平均額',countQ:'月の注文数（自分で見込める数）',name:'EC（ネット物販）',price:5000,unit:'客単価',count:400,cl:'件/月',margin:.30,staff:0,wage:18,shop:0,invest:200,exit5:.132,cpa:1000,el:.9,est:'月の件数'},
-  {id:'realty',priceQ:'1件の仲介手数料（片手・平均成約価格×3%+6万）',countQ:'営業1人が月に成約する件数',name:'不動産仲介（売買）',price:1780000,unit:'1件の手数料（片手）',count:.5,cl:'件/人/月',margin:.6,staff:2,wage:30,shop:1,tsubo:12,invest:600,exit5:.121,cpa:300000,el:null,perHead:1,areaPrice:[1.4,1.0,.6,.5]},
+  {id:'realty',priceQ:'1件の仲介手数料（片手・平均成約価格×3%+6万）',countQ:'営業1人が月に成約する件数',name:'不動産仲介（売買）',price:1780000,unit:'1件の手数料（片手）',count:.6,cl:'件/人/月',margin:.6,staff:2,wage:30,shop:1,tsubo:12,invest:600,exit5:.121,cpa:300000,el:null,perHead:1,areaPrice:[1.4,1.0,.6,.5]},
   {id:'pm',priceQ:'1戸から毎月入る金額（管理料5%＋更新・入替の上乗せ）',countQ:'1人で受託できる管理戸数',name:'賃貸管理',price:5000,unit:'1戸あたり月額（管理料＋更新・入替の上乗せ）',count:100,cl:'戸/人',margin:.95,staff:0,wage:28,shop:1,tsubo:10,invest:400,exit5:.121,cpa:2000,el:null,perHead:1,slowRamp:1,areaPrice:[1.45,1,.85,.71]},
-  {id:'reform',priceQ:'1件の工事単価',countQ:'月の受注件数',name:'建設・リフォーム',price:2000000,unit:'1件単価',count:2.8,cl:'件/月',margin:.35,staff:3,wage:30,shop:0,invest:700,exit5:.052,cpa:100000,el:.7},
+  {id:'reform',priceQ:'1件の工事単価',countQ:'月の受注件数',name:'建設・リフォーム',price:2000000,unit:'1件単価',count:3.2,cl:'件/月',margin:.38,staff:3,wage:30,shop:0,invest:700,exit5:.052,cpa:100000,el:.7},
+  {id:'const',priceQ:'1件の工事単価（解体・新築小規模）',countQ:'月の受注件数',name:'建設・解体業',price:5000000,unit:'1件単価',count:4.5,cl:'件/月',margin:.25,staff:5,wage:32,shop:0,invest:1500,exit5:.08,cpa:150000,el:.7},
   {id:'shigyo',priceQ:'顧問1件の月額（決算料込みで割った額）',countQ:'顧問先の数',name:'士業（税理士・行政書士など）',price:46700,unit:'顧問1件の月額',count:25,cl:'件（顧問先）',margin:.90,staff:0,wage:25,shop:0,invest:300,exit5:.077,cpa:10000,el:1.0,est:'顧問料'},
   {id:'juku',mk:{r:3.0,use:0.04,comp:4.2},priceQ:'生徒1人の月謝（講習・教材込み）',countQ:'生徒数',name:'学習塾',price:29000,unit:'月謝',count:40,cl:'人（生徒）',margin:.53,staff:0,wage:0,shop:1,tsubo:12,invest:400,exit5:.118,cpa:10000,el:1.0},
-  {id:'kaigo',mk:{r:5.0,use:0.3,comp:3.0},priceQ:'1回の訪問の報酬',countQ:'月の訪問回数（事業所全体）',name:'介護（訪問介護）',price:2600,unit:'1回の報酬',count:500,cl:'回/月',margin:.95,staff:2,wage:26,shop:1,tsubo:10,invest:600,exit5:.072,cpa:0,el:null,noAd:1},
+  {id:'kaigo',mk:{r:5.0,use:0.3,comp:3.0},priceQ:'1回の訪問の報酬',countQ:'月の訪問回数（事業所全体・常勤2人＋本人）',name:'介護（訪問介護）',price:2600,unit:'1回の報酬',count:560,cl:'回/月',margin:.95,staff:2,wage:26,shop:1,tsubo:10,invest:600,exit5:.072,cpa:0,el:null,noAd:1},
+  {id:'daycare',mk:{r:5.0,use:0.25,comp:3.0},priceQ:'利用者1人・1日の売上（介護報酬＋食費）',countQ:'月の延べ利用者数（定員15人×稼働率95%×25日）',name:'介護施設（デイサービス）',price:10000,unit:'1人1日',count:360,cl:'人日/月',margin:.88,staff:5,wage:24,shop:1,tsubo:35,landY:.6,invest:1200,exit5:.09,cpa:0,el:null,noAd:1},
+  {id:'bclinic',mk:{r:3.0,use:0.03,comp:1.5},priceQ:'患者1人の単価（施術・美容医療）',countQ:'月の来院者数',name:'美容クリニック（医師が必要）',price:35000,unit:'客単価',count:250,cl:'人/月',margin:.70,staff:4,wage:35,shop:1,tsubo:30,invest:5000,exit5:.08,cpa:8000,el:1.2,est:'客単価・客数'},
   {id:'gym',mk:{r:2.0,use:0.02,comp:1.0},priceQ:'1回のセッション料',countQ:'月のセッション数',name:'パーソナルジム',price:12000,unit:'1回',count:130,cl:'回/月',margin:.85,staff:1,wage:25,shop:1,tsubo:15,invest:600,exit5:.058,cpa:4000,el:1.2,est:'月の回数'},
-  {id:'it',priceQ:'エンジニア1人の人月単価',countQ:'1人あたりの稼働率（1.0＝毎月フル稼働）',name:'IT受託開発・SES',price:750000,unit:'人月単価',count:.85,cl:'人月/人',margin:.95,staff:1,wage:45,shop:0,invest:200,exit5:.055,cpa:100000,el:.8,perHead:1,est:'人月単価'},
+  {id:'it',priceQ:'エンジニア1人の人月単価',countQ:'1人あたりの稼働率（1.0＝毎月フル稼働）',name:'IT受託開発・SES',price:750000,unit:'人月単価',count:.95,cl:'人月/人',margin:.95,staff:1,wage:45,shop:0,invest:200,exit5:.055,cpa:100000,el:.8,perHead:1,est:'人月単価'},
   {id:'web',priceQ:'1件の制作単価',countQ:'1人が月に納める件数',name:'Web制作・デザイン',price:434000,unit:'1件',count:1,cl:'件/人/月',margin:.85,staff:0,wage:30,shop:0,invest:150,exit5:.077,cpa:50000,el:1.0,perHead:1},
   {id:'consult',priceQ:'1日の報酬（日当）',countQ:'月の稼働日数',name:'コンサルティング',price:119000,unit:'日当',count:5,cl:'日/月',margin:.90,staff:0,wage:35,shop:0,invest:150,exit5:.077,cpa:60000,el:1.2},
-  {id:'ad',priceQ:'クライアント1社の月額手数料',countQ:'クライアントの社数',name:'広告代理・マーケ支援',price:150000,unit:'1社の月額手数料',count:6,cl:'社',margin:.90,staff:1,wage:30,shop:0,invest:200,exit5:.077,cpa:80000,el:1.2,est:'月額手数料・社数'},
-  {id:'hr',priceQ:'1件の紹介手数料',countQ:'コンサル1人が月に決める件数',name:'人材紹介',price:1030000,unit:'1件の手数料',count:.8,cl:'件/人/月',margin:.72,staff:1,wage:32,shop:1,tsubo:10,invest:650,exit5:.077,cpa:250000,el:1.0,perHead:1},
+  {id:'ad',priceQ:'クライアント1社の月額手数料',countQ:'クライアントの社数',name:'広告代理・マーケ支援',price:150000,unit:'1社の月額手数料',count:7,cl:'社',margin:.90,staff:1,wage:30,shop:0,invest:200,exit5:.077,cpa:80000,el:1.2,est:'月額手数料・社数'},
+  {id:'hr',priceQ:'1件の紹介手数料',countQ:'コンサル1人が月に決める件数',name:'人材紹介',price:1030000,unit:'1件の手数料',count:.9,cl:'件/人/月',margin:.72,staff:1,wage:32,shop:1,tsubo:10,invest:650,exit5:.077,cpa:250000,el:1.0,perHead:1},
+  {id:'ytuber',priceQ:'再生1,000回あたりの収入（広告＋案件を均して）',countQ:'月の再生回数（千回）',name:'YouTuber・配信者',price:500,unit:'千回あたり',count:300,cl:'千回/月',margin:.95,staff:0,wage:0,shop:0,invest:50,fixed:3,exit5:.25,cpa:0,el:null,noAd:1,slowRamp:1,est:'月の再生回数'},
   {id:'cargo',priceQ:'荷物1個の単価',countQ:'月に運ぶ個数（130個/日×25日）',name:'軽貨物（1人）',price:150,unit:'1個',count:3250,cl:'個/月',margin:1.0,staff:0,wage:0,shop:0,invest:50,fixed:7,exit5:.066,cpa:0,el:null,noAd:1},
-  {id:'mfg',priceQ:'1件の受注単価',countQ:'1人あたり月の受注件数',name:'製造（小規模）',price:500000,unit:'1件の受注',count:3.3,cl:'件/人/月',margin:.36,staff:3,wage:24,shop:1,tsubo:30,invest:1200,exit5:.076,cpa:100000,el:.7,perHead:1,est:'件数の組み立て'},
+  {id:'mfg',priceQ:'1件の受注単価',countQ:'1人あたり月の受注件数',name:'製造（小規模）',price:500000,unit:'1件の受注',count:4,cl:'件/人/月',margin:.36,staff:3,wage:24,shop:1,tsubo:30,invest:1200,exit5:.076,cpa:100000,el:.7,perHead:1,est:'件数の組み立て'},
   {id:'car',mk:{r:15,use:0.0044,comp:1.7},priceQ:'1台の平均販売価格',countQ:'月の販売台数',name:'中古車販売',price:1750000,unit:'1台の販売単価',count:6,cl:'台/月',margin:.177,staff:1,wage:28,shop:1,tsubo:55,landY:.3,invest:2000,exit5:.132,cpa:30000,el:.9,est:'月の台数・粗利率'},
 ];
 /* 47都道府県：[名称, 所定内給与(千円/月), 年間賞与(千円), 民営借家家賃(円/月), フラット35 所要資金(万円), 人口密度(人/km2), 5年人口増減率(%)]
@@ -941,7 +946,8 @@ function makeBiz(cfg, st){
   biz.skill = Math.exp((rng()+rng()+rng()-1.5)*0.45);   /* 商品力・経営の腕（見えない個体差・中央値1・±30%程度） */
   biz.invest = shopInvest(b, loc, areaF, biz.tsubo);
   biz.own = cfg.own ?? Math.min(LOAN.own, Math.round(biz.invest*.3), Math.max(0,st.assets));
-  biz.debt = cfg.loan ?? Math.max(0, Math.round(biz.invest*1.4) - biz.own);   /* 借入＝初期投資＋運転資金4割（公庫平均の自己資金23%・借入68%に近い配分） */
+  const m0 = bizMonthly(Object.assign({},biz,{cash:0,loanLeft:0,debt:0}), st, ()=>0.5, 1); const working = Math.max(Math.round(biz.invest*.4), Math.round(m0.fixed*4));   /* 運転資金＝初期投資の4割か固定費4か月分の大きい方（人を多く抱える業種は後者） */
+  biz.debt = cfg.loan ?? Math.max(0, biz.invest + working - biz.own);   /* 借入＝初期投資＋運転資金−自己資金（公庫平均の自己資金23%・借入68%に近い配分） */
   biz.cash = biz.own + biz.debt - biz.invest;
   st.assets -= biz.own;
   if(cfg.existing){   /* 事業を続けている人：初期投資・開業借入・自己資金の持ち出しは無し */
