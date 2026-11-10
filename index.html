@@ -98,6 +98,24 @@ select{font:700 14px var(--body);padding:9px 10px;border:1px solid var(--line);b
 .choice .opts .opt{border-color:rgba(79,209,255,.5);color:var(--ink);background:var(--bg2)}
 .choice .opts .opt[aria-pressed="true"]{background:var(--grad);color:#0B0F1A}
 .choice .opts .opt:disabled{opacity:.35}
+/* 決断・メニューは画面下から上がるシート */
+#choiceBox:not(:empty){position:fixed;inset:0;z-index:60;background:rgba(5,8,16,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+#choiceBox:not(:empty) .choice{width:100%;max-width:560px;max-height:88vh;overflow:auto;margin:0;border-radius:22px 22px 0 0;border-bottom:none;padding:14px 18px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.55);animation:sheetin .25s ease-out}
+@keyframes sheetin{from{transform:translateY(24px);opacity:0}}
+.choice .dh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.choice .dh .dl{font:700 12px var(--body);color:var(--stamp);letter-spacing:.08em}
+.choice .dh .da{font:700 12px var(--num);color:var(--mute)}
+.choice .dh .mini{margin-left:auto;font-size:12px;padding:6px 10px}
+.choice.dec .t{font:400 22px/1.3 var(--disp);margin:4px 0 14px;letter-spacing:.01em}
+.choice.dec .opts{flex-direction:column;align-items:stretch;gap:8px;counter-reset:opt}
+.choice.dec .opts .opt{width:100%;text-align:left;font-size:15px;line-height:1.45;padding:14px 14px 14px 46px;border-radius:14px;position:relative;counter-increment:opt;white-space:normal}
+.choice.dec .opts .opt::before{content:counter(opt);position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);font:700 13px var(--num)}
+.choice .df{display:flex;justify-content:center;margin-top:14px}
+.choice .df .mini{font-size:12px;padding:8px 12px;color:var(--mute);border-color:var(--line)}
+#choiceBox.min{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+#choiceBox.min .choice{pointer-events:auto;max-height:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));animation:none}
+#choiceBox.min .choice > :not(.dh){display:none}
+#choiceBox:not(:empty) .choice > .t:first-child{margin-top:4px}
 .ctrl{padding:2px 0 4px;margin-top:0;border-bottom:1px solid var(--line)}
 .ctrl .acts:empty{display:none}
 .bizacts{width:100%;display:flex;flex-wrap:wrap;gap:4px}
@@ -1169,9 +1187,12 @@ function advance(auto){
   if(choices.length){ if(auto){ choices.forEach(c=>{ const o=c.opts.find(x=>x.auto)||c.opts[c.opts.length-1]; logAct({t:'c',k:c._k,i:c.opts.indexOf(o)}); appendEv(o.apply(S,rng)); }); } else { askChoices(choices); } }
 }
 function askChoices(list){ flushLines(); pending=list; const c=list[0];
-  $('choiceBox').innerHTML=`<div class="choice"><div class="t">${c.text}</div><div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.label}</button>`).join('')}</div></div>`;
-  $('choiceBox').querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{ const o=c.opts[Number(b.dataset.i)]; logAct({t:'c',k:c._k,i:Number(b.dataset.i)}); appendEv(o.apply(S,rng)); renderStats(); list.shift(); if(list.length) askChoices(list); else { pending=null; $('choiceBox').innerHTML=''; renderActs(); if(S.openBizForm){ S.openBizForm=false; openIndependence(false); return; } if(playing) timer=setTimeout(tick, 600); } }));
-  $('choiceBox').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  $('choiceBox').classList.remove('min');
+  $('choiceBox').innerHTML=`<div class="choice dec"><div class="dh"><span class="dl">決断</span><span class="da">${S.age}歳${list.length>1?'・あと'+(list.length-1)+'件':''}</span><button class="opt mini" id="decMin">いったん下ろす</button></div><div class="t">${c.text}</div><div class="opts">${c.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.label}</button>`).join('')}</div><div class="df"><button class="opt mini" id="decAuto">これからの決断をおまかせにする</button></div></div>`;
+  $('decMin').addEventListener('click',()=>{ const box=$('choiceBox'); box.classList.toggle('min'); $('decMin').textContent = box.classList.contains('min') ? '決断に戻る' : 'いったん下ろす'; });
+  $('decAuto').addEventListener('click',()=>{ if(!autoD) $('autoD').click(); });
+  $('choiceBox').querySelectorAll('.opts .opt').forEach(b=>b.addEventListener('click',()=>{ const o=c.opts[Number(b.dataset.i)]; logAct({t:'c',k:c._k,i:Number(b.dataset.i)}); appendEv(o.apply(S,rng)); renderStats(); list.shift(); if(list.length) askChoices(list); else { pending=null; $('choiceBox').innerHTML=''; renderActs(); if(S.openBizForm){ S.openBizForm=false; openIndependence(false); return; } if(playing) timer=setTimeout(tick, 600); } }));
+  }
 function appendEv(html){ flushLines(); const last=$('timeline').firstElementChild; if(last){ const ev=last.querySelector('.ev'); ev.insertAdjacentHTML('beforeend',`<span class="ln show">${html}</span>`); } S.log[S.log.length-1].ev.push(html); }
 let lineTimers=[];
 function flushLines(){ lineTimers.forEach(clearTimeout); lineTimers=[]; document.querySelectorAll('#timeline .ln.wait').forEach(x=>{ x.classList.remove('wait'); x.classList.add('show'); }); }
