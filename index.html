@@ -145,6 +145,11 @@ select{font:700 14px var(--body);padding:9px 10px;border:1px solid var(--line);b
 #ybar{height:100%;width:0;background:var(--grad);box-shadow:0 0 8px var(--ink)}
 @keyframes yfill{from{width:0}to{width:100%}}
 .acts .opt{font-size:11px;padding:5px 9px}
+.acts .alab{align-self:center;font:700 10px var(--body);color:var(--mute);letter-spacing:.08em;margin-right:2px;white-space:nowrap}
+.acts .act-btn{border:1px solid rgba(79,209,255,.7);color:#fff;background:linear-gradient(135deg,rgba(79,209,255,.22),rgba(124,92,255,.22));font-weight:700}
+.acts .act-btn::before{content:'＋';margin-right:3px;color:var(--ink);font-weight:700}
+.acts .act-btn.stop::before{content:'−';color:var(--red)}
+.acts .act-btn.more::before{content:'▸'}
 .stats{display:flex;gap:6px;margin:4px 0;min-width:0}
 .stats div{flex:1 1 0;min-width:0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:10px;padding:6px 4px 5px;position:relative;overflow:hidden}
 .stats div::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
@@ -1234,13 +1239,15 @@ function renderSide(){ const st=S; if(!st) return;
 }
 function renderStats(){ const st=S; const last=st.log[st.log.length-1]; $('stAge').textContent=st.age; $('stInc').textContent=last?man(last.inc):'—'; $('stIncL').textContent=last?.incLabel||'年収'; $('stAs').textContent=man(nw(st)); const med=D.medianAssets(st.age); $('stRank').textContent=(nw(st)/med).toFixed(1)+'倍'; $('routeBadge').textContent=st.route==='biz'?`起業家ルート：${st.bizs.map(b=>b.def.name).join('＋')}`:(st.homemaker?'主婦・主夫ルート':'会社員ルート'); }
 let actsOpen=false;
-function renderActs(){ let a=$('acts'); a.innerHTML=''; if(S.ended||pending)return;   /* 決断中は行動ボタンを出さない（画面を圧迫しない） */
-  if(S.route==='emp' && S.age<60 && !S.noCredit){ const b=document.createElement('button'); b.className='opt'; b.textContent='独立する（起業）'; b.addEventListener('click',openIndependence); a.appendChild(b); }
-  if(S.route==='emp' && S.age<65 && !S.side && !(S.student&&!S.student.done)){ const b=document.createElement('button'); b.className='opt'; b.textContent='副業を始める'; b.addEventListener('click',openSideMenu); a.appendChild(b); }
-  if(S.age<85 && nw(S)>=200 && !S.welfare){ const b=document.createElement('button'); b.className='opt'; b.textContent='資産運用'; b.addEventListener('click',openInvestMenu); a.appendChild(b); }
-  if(S.side){ const b=document.createElement('button'); b.className='opt'; b.textContent='副業をやめる'; b.addEventListener('click',()=>{ logAct({t:'sideq'}); appendEv('<span class="act">副業をやめた</span>'); S.side=null; renderActs(); }); a.appendChild(b); }
+function renderActs(){ _renderActs(); const a=$('acts'); if(a.children.length===1 && a.firstChild.classList && a.firstChild.classList.contains('alab')) a.innerHTML=''; }
+function _renderActs(){ let a=$('acts'); a.innerHTML=''; if(S.ended||pending)return;   /* 決断中は行動ボタンを出さない（画面を圧迫しない） */
+  const lab=document.createElement('span'); lab.className='alab'; lab.textContent='いま選べる行動'; a.appendChild(lab);
+  if(S.route==='emp' && S.age<60 && !S.noCredit){ const b=document.createElement('button'); b.className='opt act-btn'; b.textContent='独立する（起業）'; b.addEventListener('click',openIndependence); a.appendChild(b); }
+  if(S.route==='emp' && S.age<65 && !S.side && !(S.student&&!S.student.done)){ const b=document.createElement('button'); b.className='opt act-btn'; b.textContent='副業を始める'; b.addEventListener('click',openSideMenu); a.appendChild(b); }
+  if(S.age<85 && nw(S)>=200 && !S.welfare){ const b=document.createElement('button'); b.className='opt act-btn'; b.textContent='資産運用'; b.addEventListener('click',openInvestMenu); a.appendChild(b); }
+  if(S.side){ const b=document.createElement('button'); b.className='opt act-btn stop'; b.textContent='副業をやめる'; b.addEventListener('click',()=>{ logAct({t:'sideq'}); appendEv('<span class="act">副業をやめた</span>'); S.side=null; renderActs(); }); a.appendChild(b); }
   if(S.route==='biz' && S.bizActs){
-    const tg=document.createElement('button'); tg.className='opt'; tg.setAttribute('aria-pressed',actsOpen?'true':'false'); tg.textContent=actsOpen?'事業の行動 ▴':'事業の行動 ▾'; tg.addEventListener('click',()=>{ actsOpen=!actsOpen; renderActs(); }); a.appendChild(tg);
+    const tg=document.createElement('button'); tg.className='opt act-btn more'; tg.setAttribute('aria-pressed',actsOpen?'true':'false'); tg.textContent=actsOpen?'事業の行動を閉じる':'事業の行動を開く'; tg.addEventListener('click',()=>{ actsOpen=!actsOpen; renderActs(); }); a.appendChild(tg);
     if(!actsOpen) return; const wrap=document.createElement('div'); wrap.className='bizacts'; a.appendChild(wrap); const a0=a; a=wrap;
     if(S.bizs.length>1){ if(!S.bizs[S.actTab||0]) S.actTab=0; const tabs=document.createElement('div'); tabs.className='biztabs';
       S.bizs.forEach((bz,i)=>{ const t=document.createElement('button'); t.className='opt'; t.setAttribute('aria-pressed',i===(S.actTab||0)?'true':'false'); t.textContent=bz.def.name; t.addEventListener('click',()=>{ S.actTab=i; renderActs(); }); tabs.appendChild(t); });
